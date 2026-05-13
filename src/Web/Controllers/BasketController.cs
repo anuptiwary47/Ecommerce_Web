@@ -71,6 +71,7 @@ namespace Microsoft.eShopWeb.Controllers
 
         [HttpPost]
         [Authorize]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Checkout(Dictionary<string, int> items)
         {
             var basketViewModel = await GetBasketViewModelAsync();
